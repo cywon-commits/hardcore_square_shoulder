@@ -1,0 +1,37 @@
+{
+  "lam": 1.93,
+  "T": 0.04,
+  "T_schedule": "",
+  "P": 0.735,
+  "init": "A",
+  "N": 900,
+  "sweeps": 100000,
+  "tune_sweeps": 5000,
+  "flip_per_sweep": 0.0,
+  "flip_tol": "0.08,0.20,0.30,15",
+  "log_every": 100,
+  "analyze_every": 20000,
+  "snap_every": 50000,
+  "seed": 12345,
+  "out": "/home/claude/calc/runs/op_id/T0.04_A",
+  "no_sk": true,
+  "N_actual": 896,
+  "elapsed_s": 53.02049207687378,
+  "sweeps_per_s": 1886.0632197643731,
+  "stages": [
+    {
+      "T": 0.04,
+      "sweeps": 100000,
+      "seconds": 53.02029895782471,
+      "end_sweep": 100000,
+      "density": 0.30021373579627203,
+      "e_per_N": 0.0
+    }
+  ],
+  "energy_consistency": true,
+  "steps": {
+    "dmax": 0.009545499060751266,
+    "dbox": 1.5397698767549003e-05,
+    "dshear": 0.00015397698767549006
+  }
+}
