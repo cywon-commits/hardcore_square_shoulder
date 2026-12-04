@@ -1,0 +1,37 @@
+{
+  "lam": 1.93,
+  "T": 0.11,
+  "T_schedule": "",
+  "P": 0.735,
+  "init": "hexlat",
+  "N": 2100,
+  "sweeps": 400000,
+  "tune_sweeps": 5000,
+  "flip_per_sweep": 0.0,
+  "flip_tol": "0.08,0.20,0.30,15",
+  "log_every": 100,
+  "analyze_every": 40000,
+  "snap_every": 40000,
+  "seed": 12345,
+  "out": "/home/claude/calc/runs/melt2300/T0.110_hexlat",
+  "no_sk": true,
+  "N_actual": 2109,
+  "elapsed_s": 508.2047326564789,
+  "sweeps_per_s": 787.0843663913301,
+  "stages": [
+    {
+      "T": 0.11,
+      "sweeps": 400000,
+      "seconds": 508.2044939994812,
+      "end_sweep": 400000,
+      "density": 0.3825314587326171,
+      "e_per_N": 0.6676149834044571
+    }
+  ],
+  "energy_consistency": true,
+  "steps": {
+    "dmax": 0.011666721074251549,
+    "dbox": 1.5397698767549003e-05,
+    "dshear": 0.0001539769876754901
+  }
+}

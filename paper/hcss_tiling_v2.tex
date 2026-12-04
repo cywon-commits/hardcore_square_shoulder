@@ -1,0 +1,562 @@
+\documentclass[pre,twocolumn,superscriptaddress,amsmath,amssymb,floatfix]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{dcolumn}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\lamstar}{\lambda^{*}}
+\newcommand{\Zz}{\mathbb{Z}[\zeta_{12}]}
+\newcommand{\bpar}{b^{\parallel}}
+\newcommand{\bperp}{b^{\perp}}
+\newcommand{\Pt}{P_{\rm t}}
+\newcommand{\kT}{k_BT}
+\newcommand{\NA}{N_{\rm A}}
+\newcommand{\NR}{N_{\rm R}}
+% Visible box for items that must be completed before submission
+\newcommand{\todobox}[1]{\par\smallskip\noindent\fcolorbox{red}{yellow!25}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{TO BE COMPLETED BEFORE SUBMISSION.} #1}}\par\smallskip}
+
+\renewcommand{\dbltopfraction}{0.9}\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.08}\renewcommand{\dblfloatpagefraction}{0.75}\renewcommand{\floatpagefraction}{0.75}\setcounter{dbltopnumber}{2}
+\begin{document}
+
+\title{Entropy-stabilized twelvefold random tiling of square-shoulder disks: Degeneracy, rigidity, and topology}
+
+\author{Changyeon Won}
+\email{cywon@khu.ac.kr}
+\affiliation{Department of Physics, Kyung Hee University, Seoul 02447, Republic of Korea}
+
+\begin{abstract}
+Hard-core square-shoulder disks form quasicrystals at particular shoulder-to-core ratios $\lambda$; one of them, $\lambda=2\cos15^\circ$, is known as the ideal ratio of a dodecagonal phase built from core-contact triangles. We show that at the same ratio the zero-temperature phase diagram has a triple point at which every tiling by shoulder-contact triangles and $30^\circ$ rhombi has the same enthalpy, and that the resulting low-density random tiling has a lower free energy than the hexagonal and stripe crystals between which it appears. In the limit of hard contacts all free-energy differences reduce to contact enthalpies plus temperature-independent entropic constants, so the stability window follows in closed form and widens in proportion to temperature, as Frenkel--Ladd free energies confirm. The order parameter is the phason strain, and its determinant equals the tile composition exactly; composition and energy are therefore invariants of a topological sector, and pressure is the conjugate field. Below the special ratio the overconstrained contact network becomes isostatic and compresses, which extends the stability band, and melting is accompanied by the unbinding of phason dislocations whose Burgers vectors are units of the ring of cyclotomic integers.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+Quasicrystals are no longer the preserve of metallic alloys~\cite{Shechtman1984,Levine1984,Steurer2018}. Dendritic micelles~\cite{Zeng2004}, star polymers~\cite{Hayashida2007}, block-copolymer micelles~\cite{Fischer2011}, binary nanoparticle superlattices~\cite{Talapin2009} and even hard polyhedra~\cite{HajiAkbari2009} form dodecagonal and other quasicrystalline phases. A common thread in the soft-matter examples is a two-length-scale interaction: a hard or stiff core surrounded by a compressible corona. The simplest model of this kind is the hard-core square-shoulder (HCSS) potential, a hard disk of diameter $\sigma$ surrounded by a flat repulsive shoulder of range $\lambda\sigma$~\cite{Young1977,Jagla1998,Malescio2003}. In two dimensions it produces stripes, clusters and a variety of complex crystals~\cite{Malescio2003,Pattabhiraman2015}. Dotera, Oshiro and Ziherl showed that it also produces quasicrystals with ten-, twelve-, eighteen- and twenty-four-fold bond-orientational order, and explained them as mosaics of the four triangles whose sides are core contacts ($r=\sigma$) or shoulder contacts ($r=\lambda\sigma$)~\cite{Dotera2014}. Their list of ideal ratios contains $\lambda=\sqrt2$ and $2\sin40^\circ$ for the high-density twelve- and eighteen-fold phases, the golden ratio for the decagonal phase, and $\lambda=\sqrt{2+\sqrt3}=2\cos15^\circ\simeq1.932$ for a low-density dodecagonal phase (LD12) built from core-contact triangles and parallelograms of $30^\circ$ isosceles triangles, a ratio at which dodecagonal order is also found in related two-length-scale systems~\cite{Barkan2011,Engel2007,Lifshitz1997}. Free-energy calculations have since established the stability of the high-density dodecagonal phase near $\lambda=1.4$~\cite{Pattabhiraman2015,Pattabhiraman2017,Pattabhiraman2017b}. At $\lambda=1.95$ the phase diagram contains low-, medium- and high-density hexagonal phases, a stripe phase, a honeycomb phase and a sigma phase, while the LD12 phase was found to be metastable; between the low-density hexagonal and stripe phases a reentrant fluid was reported at the lowest temperature studied, $\kT/\varepsilon=0.12$~\cite{Pattabhiraman2017c}.
+
+Two questions have remained open. First, \emph{why} do some of the ideal ratios give well-ordered random tilings while others give only ill-ordered ones~\cite{Dotera2014}? Second, \emph{what} stabilizes a random tiling against competing periodic crystals, and over which range of pressure, temperature and $\lambda$? Random-tiling theory~\cite{Elser1985,Henley1991,Oxborrow1993,Widom1993,Kalugin1994} attributes the stability to configurational entropy, but in a particle system the competing crystals also have vibrational entropy, and the two contributions have rarely been separated quantitatively.
+
+\begin{figure*}[t]
+\includegraphics[width=0.7\textwidth]{figs/fig1.pdf}
+\caption{\label{fig:classification}The lifted-area criterion selects four shoulder-to-core ratios for symmetric random tilings. (a) The four contact triangles drawn as particles with a hard core of diameter $\sigma$ (grey) and a soft shoulder of diameter $\lambda\sigma$ (orange, here $\lambda=\lamstar$). A shoulder contact ($r=\lambda$) costs nothing; a core contact ($r=\sigma$, red) means that the two shoulders overlap and costs $\varepsilon$. (b) Candidate ratios. Dotted lines are the contact thresholds at which a second tile type becomes available. Green: candidates that pass the lift test of Eq.~(\ref{eq:lift}) and have an explicit flip; grey: angle-commensurate candidates that fail the lift test; crosses: single-rhombus manifolds that cannot carry a symmetric random tiling.}
+\end{figure*}
+
+In this paper we address both questions for the HCSS disk model at and near $\lamstar=2\cos15^\circ$, starting from symmetry and geometry and using simulations only to test the resulting predictions. The phase we study is not the LD12 phase: it is a tiling by \emph{shoulder}-contact triangles and $30^\circ$ rhombi, of number density $\rho\sigma^2\simeq0.42$, which occupies the region between the low-density hexagonal crystal and the stripe crystal at temperatures below those explored in Ref.~\cite{Pattabhiraman2017c}. Our main findings are:
+
+\begin{itemize}
+\item[(i)] \textit{Selection of ratios.} Commensurability of tile angles together with a lifted-area criterion admits a symmetric random tiling at four of the candidate ratios, $\lambda=\sqrt2$, $2\sin40^\circ$, $\varphi$ and $\lamstar$. These are the ratios of the well-ordered phases of Ref.~\cite{Dotera2014}; the ratios of its ill-ordered LD18 and LD24 phases fail the criterion (Sec.~\ref{sec:model}).
+\item[(ii)] \textit{Triple point.} At $\lamstar$ the three tiles that contain a shoulder contact are exactly degenerate at one pressure, and squares appear as re-readings of a triangle and two rhombi. The low-density tiling by triangles and $30^\circ$ rhombi has an extensive entropy, at least $\ln5827/19$ and, from transfer matrices, $0.594(4)\,k_B$ per particle (Sec.~\ref{sec:triple}).
+\item[(iii)] \textit{Entropy stabilization in closed form.} In the hard-contact limit free-energy differences reduce to contact enthalpies and temperature-independent constants. The tiling beats the stripe crystal already with the lower bound on its entropy, and its stability window has a closed form whose width is proportional to temperature (Secs.~\ref{sec:thermo}, \ref{sec:window}).
+\item[(iv)] \textit{Rigidity.} At $\lamstar$ the tiling network is overconstrained (66 active constraints against 39 degrees of freedom per dodecagon); below $\lamstar$ it jams isostatically and compresses, which explains why the stability band extends far below $\lamstar$ but not above it (Sec.~\ref{sec:rigidity}).
+\item[(v)] \textit{Order parameter and topology.} The order parameter is the phason strain, and the tile composition is \emph{exactly} its determinant because the Jacobian of the lifted height field is a null Lagrangian. Composition and energy are invariants of the winding sector, pressure is the field conjugate to $\det E$, and an apparent crystal-to-tiling transformation in direct coexistence is an entropic homogenization of a conserved strain (Secs.~\ref{sec:order}, \ref{sec:topology}).
+\item[(vi)] \textit{Defects and melting.} Topological defects carry Burgers vectors in $\Zz$; in the solid about $90\,\%$ or more are the units $\zeta^k(1-\zeta)^n$ with $n=1,2$, i.e.\ nearly pure phason dislocations, and melting is accompanied by their unbinding (Sec.~\ref{sec:defects}).
+\end{itemize}
+
+%=====================================================================
+
+\section{Model, contact tilings, and classification}\label{sec:model}
+%=====================================================================
+
+\begin{figure*}[t]
+\includegraphics[width=0.88\textwidth]{figs/fig2.pdf}
+\caption{\label{fig:flips}Each of the four selected ratios has a local rearrangement (flip). Each column shows two tilings of the same patch. At $\lamstar$ the regular dodecagon of side $\lambda$ has 5827 distinct fillings by A triangles (green) and 30$^\circ$ rhombi (purple), all of which satisfy the edge-only admissibility condition; they form a single connected set under the elementary $30^\circ$ hexagon flip.}
+\end{figure*}
+
+\subsection{Contact tilings}
+
+The pair potential is
+\begin{equation}
+u(r)=\begin{cases}\infty, & r<\sigma,\\ \varepsilon, & \sigma\le r<\lambda\sigma,\\ 0, & r\ge\lambda\sigma.\end{cases}
+\label{eq:potential}
+\end{equation}
+We use $\sigma$ and $\varepsilon$ as units of length and energy and write $T^*=\kT/\varepsilon$ and $P^*=P\sigma^2/\varepsilon$. At $T=0$ the stable structure minimizes the enthalpy per particle $h_0=e+Pv$, where $e$ is the energy and $v$ the area per particle. We restrict attention to contact structures, in which every neighbouring pair sits either at core contact ($r=1$, cost $\varepsilon$) or at shoulder contact ($r=\lambda$, no cost); these are the structures found at low temperature in simulations for $1<\lambda<2$~\cite{Dotera2014,Pattabhiraman2017c}. The restriction is natural because moving a pair away from contact does not lower the energy but increases the area, so that at $P>0$ the enthalpy rises. The Delaunay triangulation of a contact structure consists of four triangles, labelled by the number of core contacts [Fig.~\ref{fig:classification}(a)]: A $(\lambda,\lambda,\lambda)$, B $(1,\lambda,\lambda)$, C $(1,1,\lambda)$ and D $(1,1,1)$. In the notation of Ref.~\cite{Dotera2014} these are the E, L, S and C triangles.
+
+The key simplification is that both energy and area are linear in the tile numbers. Each core contact is shared by two triangles, so $e=\varepsilon(N_{\rm B}+2N_{\rm C}+3N_{\rm D})/(2N)$, and $v=\sum_t a_tN_t/N$ with $a_t$ the triangle areas; on a torus the number of triangles is $2N$ (Euler). Every tiling with the same composition therefore has \emph{exactly} the same enthalpy, and the zero-temperature problem has an extensive degeneracy whenever more than one arrangement of a given composition exists. A tiling is admissible only if non-adjacent particles are not pushed into the shoulder, a condition that can be checked edge by edge.
+
+\subsection{Which ratios admit a symmetric random tiling}
+
+A random tiling with an $n$-fold symmetric average requires the tile edges to point along a finite set of directions, so all tile angles must be rational multiples of $\pi$ with a common denominator. For a rhombus made of two B triangles the acute angle $\alpha_{\rm B}=2\arcsin(1/2\lambda)$ is generically irrational in units of $\pi$; in that case the rhombus edges define ribbons whose directions are conserved, the ribbon intersection graph is rigid, and the tiling is quasi-one-dimensional. The same holds for every single-rhombus manifold [crosses in Fig.~\ref{fig:classification}(b)]. Commensurability therefore selects a discrete set of $\lambda$ for each pair of tiles [dots in Fig.~\ref{fig:classification}(b)].
+
+Commensurability is necessary but not sufficient. Lifting the tiling into the $\mathbb{Z}$-module spanned by the edge directions turns each tile into a two-form $\omega_t$ in the higher-dimensional space, and the tiling into a surface. A tiling with zero average phason strain, i.e.\ with an $n$-fold symmetric average, exists only if the symmetric two-form $\omega_\parallel$ of the physical plane lies in the cone spanned by the tile forms,
+\begin{equation}
+\omega_\parallel=\sum_t c_t\,\omega_t,\qquad c_t\ge0,
+\label{eq:lift}
+\end{equation}
+a condition in the spirit of the tiling criteria of Thurston and Kenyon~\cite{Thurston1990,Kenyon1993}. We tested Eq.~(\ref{eq:lift}) for the commensurate candidates shown in Fig.~\ref{fig:classification}(b) (tile pairs C+D, B+C and A+B) by non-negative least squares and confirmed the passing cases by integer relation detection (PSLQ)~\cite{Ferguson1999}. Within this set four ratios pass, each with a finite flip that connects distinct tilings of a small patch (Fig.~\ref{fig:flips}):
+$\lambda=\sqrt2$ (C+D, twelvefold square--triangle tiling~\cite{Oxborrow1993,Widom1993,Stampfli1986}),
+$\lambda=2\sin40^\circ$ (C+D, eighteenfold),
+$\lambda=\varphi$ (B+C, tenfold; the golden triangles of the random decagonal tilings~\cite{Lancon1986,Engel2007}), and
+$\lamstar=2\cos15^\circ$ (A+B, twelvefold).
+
+\begin{figure*}[t]
+\includegraphics[width=0.85\textwidth]{figs/fig3a.pdf}\\[2pt]
+\includegraphics[width=0.77\textwidth]{figs/fig3b.pdf}
+\caption{\label{fig:triple}At $\lamstar$ three tiles are degenerate at one pressure, and the degeneracy is an identity of particle configurations. (a) Zero-temperature phase diagram near $\lamstar$, from the lower convex hull of the structures in the $(v,e)$ plane: A crystal versus B crystal (blue) and B crystal versus the A+C phase (brown; triangle fractions $x_{\rm A}=\tfrac14$, $x_{\rm C}=\tfrac34$). For $\lambda<\lamstar$ increasing pressure gives A $\to$ B $\to$ A+C. The lines meet at $(\lamstar,\Pt)$ with $\Pt=(\sqrt3-1)\varepsilon/\sigma^2$. For $\lambda>\lamstar$ an A and a C triangle sharing a shoulder contact would bring their far vertices closer than $\lambda$, so the A+C phase does not exist and A is followed directly by B. (b) The hexagon-lattice construction (hexlat): a periodic array of $30^\circ$ hexagons (blue outlines), each independently flipped, gives $s_{\rm conf}\ge\ln2/3$. (c) The 3.12.12 construction: dodecagons (blue outlines) on the Archimedean 3.12.12 lattice, joined by single A triangles (orange), each dodecagon independently filled with one of its 5827 fillings, gives $s_{\rm conf}\ge\ln5827/19$. (d) An A and a C triangle sharing a shoulder contact form a kite; (e) at $\lamstar$ the other diagonal also has length $\lambda$, so the same four particles form two B triangles: A+C and B+B are the same configuration. (f) The $30^\circ$ rhombus of the tilings, two B triangles sharing the core contact, has the same area and energy but a different shape. (g) At $\lamstar$ a square of side $\lambda$ is exactly one A, two B and one C triangle. In (d)--(g) grey discs are hard cores, orange discs shoulders and red lines core contacts.}
+\end{figure*}
+
+These four ratios are the ideal ratios that Ref.~\cite{Dotera2014} assigned to its HD12, HD18, LD10 and LD12 phases, observed at $\lambda=1.40$, $1.27$, $1.60$ and $1.95$. The remaining two phases of Ref.~\cite{Dotera2014}, LD18 and LD24, are mixtures of A triangles and thin rhombi with $\alpha_{\rm B}=40^\circ$ ($\lambda=1.462$) and $45^\circ$ ($\lambda=1.307$). Both candidates fail Eq.~(\ref{eq:lift}): a symmetric random tiling by A triangles and these rhombi alone does not exist. This agrees with the observation that LD18 and LD24 are ill ordered, form less readily, and rely on approximate local clusters with distorted angles~\cite{Dotera2014}. The lift criterion thus separates the well-ordered from the ill-ordered members of the family.
+
+At $\lamstar$ the criterion is satisfied by A triangles and $30^\circ$ rhombi of side $\lambda$. This tile set differs from that of the LD12 phase, whose polygons have core-contact sides~\cite{Dotera2014}, and it leads to a different, less dense phase, to which the rest of this paper is devoted.
+
+%=====================================================================
+
+\section{The triple point at \texorpdfstring{$\lamstar=2\cos15^\circ$}{lambda* = 2cos15}}\label{sec:triple}
+%=====================================================================
+
+\subsection{Degeneracy of the tiles}
+
+At $\lambda=\lamstar$ the B triangle has an apex of exactly $30^\circ$, two B triangles form a $30^\circ$ rhombus whose short diagonal is a core contact, and the areas of the three triangles that contain a shoulder contact, $a_{\rm A}=\tfrac{\sqrt3}{4}\lambda^2$, $a_{\rm B}=\tfrac12(\lambda^2-\tfrac14)^{1/2}$ and $a_{\rm C}=\tfrac{\lambda}{2}(1-\lambda^2/4)^{1/2}$, are equally spaced,
+\begin{equation}
+a_{\rm A}-a_{\rm B}=a_{\rm B}-a_{\rm C}=\frac{\lambda^2-1}{4}\quad\text{at}\quad\lambda^2=2+\sqrt3 .
+\label{eq:areas}
+\end{equation}
+The energies per triangle, $0$, $\varepsilon/2$ and $\varepsilon$, are equally spaced as well, so the enthalpies per triangle of A, B and C coincide at the single pressure
+\begin{equation}
+\Pt=\frac{2\varepsilon}{(\lambda^{*2}-1)\sigma^2}=(\sqrt3-1)\frac{\varepsilon}{\sigma^2}\simeq0.732\,\frac{\varepsilon}{\sigma^2}
+\end{equation}
+[Fig.~\ref{fig:triple}(a)]. At this triple point every admissible tiling by A, B and C triangles has the same enthalpy; in particular every arrangement of A triangles and $30^\circ$ rhombi does. A crystal of C triangles alone is not admissible, because the short diagonal of its rhombus would be $0.518\,\sigma$; the high-pressure phase is the A+C phase of Fig.~\ref{fig:triple}(a).
+
+The triple-point condition has a direct local meaning [Fig.~\ref{fig:triple}(d)--(f)]. When an A and a C triangle share a shoulder contact, the four particles form a kite whose other diagonal has length $\tfrac{\sqrt3}{2}\lambda+(1-\lambda^2/4)^{1/2}$. This equals $\lambda$ exactly when $\lambda^2=2+\sqrt3$: there both diagonals are shoulder contacts, and the same four particles can be triangulated either as A+C or as two B triangles sharing a shoulder contact. The exchange
+\begin{equation}
+\mathrm{A}+\mathrm{C}\ \equiv\ \mathrm{B}+\mathrm{B}\qquad(\lambda=\lamstar)
+\label{eq:kite}
+\end{equation}
+is therefore not merely an equality of energy and area but an identity of particle configurations, and it is the local origin of Eq.~(\ref{eq:areas}). The same equation marks the admissibility boundary of A--C contacts: for $\lambda>\lamstar$ the second diagonal is shorter than $\lambda$, an extra costly pair appears, and the A+C phase ceases to exist. The B pairs of the tilings, by contrast, share the \emph{core} contact and form the $30^\circ$ rhombus [Fig.~\ref{fig:triple}(f)], which has the same area $\lambda^2/2$ and the same energy (one core contact) as the kite but a different shape. When configurations rather than labelled tilings are counted, the two labellings of a kite must be identified; the enumerations below use A triangles and rhombi only and are unaffected.
+
+\subsection{Squares}
+
+The same coincidence admits a fourth tile. Erect an A triangle on one side of a square of side $\lambda$; its apex lies at distance
+\begin{equation}
+d^2=\frac{\lambda^2}{4}+\lambda^2\Big(1-\frac{\sqrt3}{2}\Big)^2=\lambda^2\big(2-\sqrt3\big)
+\end{equation}
+from the two opposite corners, which equals $\sigma^2$ exactly at $\lamstar$. The square then splits into one A, two B and one C triangle [Fig.~\ref{fig:triple}(g)], with shoulder contacts along all four sides, two core contacts inside and four internal orientations. The degenerate tiles of side $\lambda$ are therefore the triangle, the $30^\circ$ rhombus and the square, which is the tile set of the classical dodecagonal tilings~\cite{Stampfli1986,Niizeki1987}. Squares, however, add readings and not configurations. The C triangle of a square has its long side on the boundary of the square, and the exclusion rules fix what may lie beyond it: a B triangle would bring two vertices to $\sqrt2\,\sigma$, inside the shoulder; a C triangle would bring them to $0.518\,\sigma$, inside the core; and one A triangle cannot face two C triangles. The C therefore forms a kite with an A triangle beyond the square, and re-reading that kite by Eq.~(\ref{eq:kite}) gives
+\begin{equation}
+(\mathrm{A}+2\mathrm{B}+\mathrm{C})_\square+\mathrm{A}\ \equiv\ \mathrm{A}+2\,\mathrm{R}\qquad(\text{same particles}),
+\end{equation}
+where R denotes a $30^\circ$ rhombus. This is the square--triangle $\leftrightarrow$ triangle--rhombi exchange of the dodecagonal tilings, realized here as an identity of particle configurations. Since squares only relabel configurations of triangles and rhombi, the counting and the free-energy calculations below, which use triangles and rhombi, lose nothing.
+
+\begin{figure*}[t]
+\includegraphics[width=0.85\textwidth]{figs/fig4.pdf}
+\caption{\label{fig:thermo}Contact structures obey the free-volume equation of state, and configurational entropy decides between tiling and crystal. (a) Thermal expansion at $P^*=0.735$, $\lambda=1.93$: $v-v_0$ follows the free-volume law $2\kT/P$ (dashed) for the A and B crystals and for the tiling at $T^*=0.04$ and $0.12$, and for the jammed tilings below $\lamstar$ (diamonds), for which $v_0$ is the jammed area of Sec.~\ref{sec:rigidity}. (b) Decomposition of the free-energy difference between a tiling and the B crystal at $\lambda=1.93$, $P^*=0.735$, $T^*=0.06$ [Eq.~(\ref{eq:decomposition})]: the B crystal has more vibrational entropy ($-\Delta c>0$), but the 3.12.12 tiling has enough configurational entropy to win; the hexlat tiling does not. Error bars on the totals are one standard error (Table~\ref{tab:fl}).}
+\end{figure*}
+
+\subsection{Configurational entropy}\label{sec:entropy}
+
+Two explicit constructions bound the configurational entropy from below. In the hexlat construction [Fig.~\ref{fig:triple}(b)] a periodic array of $30^\circ$ hexagons, each tiled in one of two ways, gives $s_{\rm conf}\ge\ln2/3\simeq0.231$ per particle (in units of $k_B$). In the 3.12.12 construction [Fig.~\ref{fig:triple}(c)] the dodecagons of the Archimedean 3.12.12 lattice are filled independently. We enumerated all fillings of the regular dodecagon exactly, by a memoized transfer over boundary states in which the tile covering the outgoing edge at the lowest boundary vertex is placed first, so that every tiling is generated once; working with exact coordinates in $\Zz$, the count is 5827. All 5827 fillings are connected by the elementary $30^\circ$ hexagon flip: each filling has between 5 and 24 flip neighbours (12.5 on average), and any two fillings are at most about 14 flips apart, so they are configurations reachable by local dynamics rather than isolated special arrangements. Hence
+\begin{equation}
+s_{\rm conf}\ \ge\ \frac{\ln5827}{19}\simeq0.456\quad\text{per particle}
+\label{eq:bound}
+\end{equation}
+(19 particles per dodecagon). The fillings are classified by symmetry in Appendix~\ref{app:dodecagon}: one filling has the full symmetry $D_{12}$ of the dodecagon, the fillings with three-, four- or sixfold axes are all chiral, and 94\,\% of the fillings have no symmetry at all, so the entropy resides almost entirely in asymmetric local arrangements.
+
+The bound~(\ref{eq:bound}) ignores correlations between dodecagons and all tilings without a 3.12.12 skeleton. To estimate the full entropy we computed the largest eigenvalue of the row-to-row transfer matrix of the triangle--rhombus tiling on seven cylinders of circumference $3.73\lambda$ to $7.46\lambda$ (up to $1.6\times10^6$ boundary states; Appendix~\ref{app:methods}). The entropy per particle at the unconstrained maximum decreases from $0.642$ to $0.603$ with increasing circumference $W$, and extrapolation in $1/W^2$ gives
+\begin{equation}
+s_\infty=0.594(4)\quad\text{per particle},
+\label{eq:sinf}
+\end{equation}
+where the uncertainty covers the spread between fits to different subsets of cylinders ($0.590$--$0.593$) and the choice of fitting form. The 3.12.12 construction therefore captures about three quarters of the entropy of the random tiling.
+
+\subsection{Composition of the symmetric state}
+
+For tilings by A triangles and $30^\circ$ rhombi, the composition of the twelvefold symmetric state follows from the lift. Under the Galois map $\zeta\to\zeta^5$ ($\zeta=e^{i\pi/6}$) that defines the perpendicular space, a $30^\circ$ rhombus becomes a $150^\circ$ rhombus of the same area $+\tfrac12$ (in units of the squared side), whereas an equilateral triangle is mapped onto one of reversed orientation, area $-\tfrac{\sqrt3}{4}$. A large region with zero phason strain has a bounded image in perpendicular space, so its perpendicular area density vanishes:
+\begin{equation}
+\frac12 \NR-\frac{\sqrt3}{4}\NA=0\ \Rightarrow\ \frac{\NA}{\NR}=\frac{2}{\sqrt3},
+\label{eq:composition}
+\end{equation}
+with $\NR$ the number of rhombi and $\NA$ the number of A triangles. Hence the A fraction among triangles is $x_{\rm A}=1/(1+\sqrt3)\simeq0.366$, the energy is $e=\sqrt3/(1+\sqrt3)\,\varepsilon\simeq0.634\,\varepsilon$ per particle and the zero-temperature density is $\rho=1-1/\sqrt3\simeq0.423$. The 3.12.12 construction has $\NA/\NR=14/12$, close to but not at the symmetric value; the difference is its phason strain (Sec.~\ref{sec:order}). A square (sides along $0^\circ$ and $90^\circ$) is mapped onto a square of the same orientation, perpendicular area $+1$, so when squares are admitted the zero-strain condition becomes $-\tfrac{\sqrt3}{4}N_\triangle+\tfrac12\NR+N_\square=0$.
+
+%=====================================================================
+\begin{figure*}[t]
+\includegraphics[width=0.85\textwidth]{figs/fig5.pdf}
+\caption{\label{fig:window}The closed-form window of Eq.~(\ref{eq:window}) reproduces the Frenkel--Ladd phase boundaries of the 3.12.12 tiling. Shaded band: Eq.~(\ref{eq:window}) at (a) $T^*=0.06$ and (b) $T^*=0.08$, with the two constants fixed at one reference point and, below $\lamstar$ (dotted line), the effective tiling area of Eq.~(\ref{eq:veff}) with $\kappa_{\rm eff}(\lambda)$ a linear fit to the values of Fig.~\ref{fig:rigidity}(c). The A crystal is stable below the band and the B crystal above it. Symbols mark the structure of lowest free energy found by Frenkel--Ladd calculations of A, B and the tiling at each state point (Appendix~\ref{app:points}).}
+\end{figure*}
+
+\section{Hard-contact thermodynamics}\label{sec:thermo}
+%=====================================================================
+
+At low temperature the particles rattle in cages bounded by the core and shoulder walls. If the contact network is rigid, the free volume available to each particle scales as $(v-v_0)$ and the equation of state takes the free-volume (Salsburg--Wood) form~\cite{Salsburg1962}
+\begin{equation}
+P(v-v_0)=2\kT,
+\label{eq:freevolume}
+\end{equation}
+independent of the structure. Figure~\ref{fig:thermo}(a) confirms Eq.~(\ref{eq:freevolume}) for the A and B crystals and for the tilings. Integrating gives the Gibbs free energy per particle
+\begin{equation}
+\frac{g_X}{\kT}=\frac{h_{0,X}}{\kT}-c_X-s_{{\rm conf},X}+\text{(common terms)},
+\label{eq:decomposition}
+\end{equation}
+where $c_X$ is a geometric constant measuring the vibrational free volume of structure $X$, independent of $T$ and $P$ in the hard-contact limit. Differences of $g/\kT$ therefore contain an enthalpic term that scales as $1/T$ and two entropic constants.
+
+We computed absolute free energies by the Frenkel--Ladd method with an Einstein-molecule reference~\cite{Frenkel1984,Vega2007} (Appendix~\ref{app:methods}). Table~\ref{tab:fl} summarizes the results at $\lambda=1.93$ and $P^*=0.735$, where we write $\Delta\equiv(g_{\rm tiling}-g_{\rm B})/\kT$. The 3.12.12 tiling, with only the lower bound $\ln5827/19$ for $s_{\rm conf}$, is lower than the B crystal by $0.12\,\kT$ per particle at both temperatures and two system sizes (about 15 standard errors), whereas the hexlat tiling, with only $\ln 2/3$, is higher. The A crystal is $0.66\,\kT$ above B. The difference is temperature independent within error, as Eq.~(\ref{eq:decomposition}) requires when $\Delta h_0/\kT$ is negligible. Figure~\ref{fig:thermo}(b) shows the mechanism: the B crystal has about $0.3\,k_B$ more vibrational entropy per particle than either tiling, but the configurational entropy of the dodecagon fillings exceeds this deficit.
+
+Because $\ln5827/19$ is only a lower bound, the true random tiling is more stable still. To quantify this we equilibrated twelvefold random tilings ($N=1590$, four independent samples) with tiling-preserving moves and computed their vibrational free energy. It equals that of the 3.12.12 tiling within error (difference $-0.008(8)\,\kT$): the vibrational constant $c$ does not depend on the arrangement of the tiles. With the entropy $s_\infty$ of Eq.~(\ref{eq:sinf}) the random tiling lies $0.27\,\kT$ below the B crystal (Table~\ref{tab:fl}).
+
+\begin{table}[b]
+\caption{\label{tab:fl}Frenkel--Ladd free energies per particle relative to the B crystal, $\Delta=(g-g_{\rm B})/\kT$, at $\lambda=1.93$, $P^*=0.735$. The configurational entropy in parentheses is included. Errors are one standard error.}
+\begin{ruledtabular}
+\begin{tabular}{lccd}
+structure ($s_{\rm conf}$) & $T^*$ & $N$ & \multicolumn{1}{c}{$\Delta$} \\
+\hline
+hexlat ($\ln2/3$) & 0.06 & 1014 & +0.078(12)\\
+hexlat ($\ln2/3$) & 0.08 & 1014 & +0.082(20)\\
+3.12.12 ($\ln5827/19$) & 0.06 & 931 & -0.122(8)\\
+3.12.12 ($\ln5827/19$) & 0.06 & 1539 & -0.123(8)\\
+3.12.12 ($\ln5827/19$) & 0.08 & 1539 & -0.112(8)\\
+random twelvefold ($s_\infty$) & 0.06 & 1590 & -0.267(7)\\
+random twelvefold ($s_\infty$) & 0.08 & 1590 & -0.258(8)\\
+A crystal & 0.06 & 1634 & +0.655(11)\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+%=====================================================================
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figs/fig5T.pdf}
+\caption{\label{fig:tscan}The window opens linearly in temperature from the athermal degeneracy point. (a) Boundaries of the 3.12.12 tiling at $\lambda=1.93$ from Frenkel--Ladd calculations (symbols) and Eq.~(\ref{eq:window}) with the two constants of the reference point (lines); open symbols, $T^*=0.10$. (b) $\kT\Delta_{\rm tA}$ and $\kT\Delta_{\rm tB}$ against pressure at the four temperatures; lines, Eqs.~(\ref{eq:DtB}) and (\ref{eq:DtA}). Error bars (one standard error) are smaller than the symbols.}
+\end{figure}
+
+\section{The stability window}\label{sec:window}
+%=====================================================================
+
+Equation~(\ref{eq:decomposition}) turns the phase diagram into a closed-form problem. Write $\Delta S_{\rm B}$ and $\Delta S_{\rm A}$ for the total entropic advantage ($\Delta c+\Delta s_{\rm conf}$, in units of $k_B$) of the tiling over the B and A crystals. Then
+\begin{align}
+\Delta_{\rm tB}&=\frac{(e_{\rm t}-\varepsilon)+P(v_{\rm t}-v_{\rm B})}{\kT}-\Delta S_{\rm B},\label{eq:DtB}\\
+\Delta_{\rm tA}&=\frac{e_{\rm t}+P(v_{\rm t}-v_{\rm A})}{\kT}-\Delta S_{\rm A},\label{eq:DtA}
+\end{align}
+with $v_{\rm A}=\tfrac{\sqrt3}{2}\lambda^2$, $v_{\rm B}=(\lambda^2-\tfrac14)^{1/2}$ and $v_{\rm t}$, $e_{\rm t}$ the contact area and energy of the tiling. The tiling is stable where both differences are negative:
+\begin{equation}
+P_{\min}\!=\!\frac{e_{\rm t}-\kT\Delta S_{\rm A}}{v_{\rm A}-v_{\rm t}}<P<P_{\max}\!=\!\frac{\varepsilon-e_{\rm t}+\kT\Delta S_{\rm B}}{v_{\rm t}-v_{\rm B}}.
+\label{eq:window}
+\end{equation}
+The entropic advantages are multiplied by $\kT$ while the enthalpy differences are not, so Eq.~(\ref{eq:window}) predicts the sequence A $\to$ tiling $\to$ B with increasing pressure and a window whose width is proportional to $T$.
+
+\begin{figure*}[t]
+\includegraphics[width=0.83\textwidth]{figs/fig6.pdf}
+\caption{\label{fig:rigidity}The contact network is overconstrained at $\lamstar$ and isostatic below it. (a) Active distance constraints per dodecagon in the zero-temperature jammed state of the 3.12.12 network with its contact graph fixed: 66 at $\lamstar$, 39 below $\lamstar$ (equal to the number of degrees of freedom) and 60 above. (b) Jammed area per particle (blue) compared with the ideal tiling stretched to side $\lamstar$ (dashed) and the $\lambda^2$-scaled tiling above $\lamstar$ (orange); the slope is $\kappa_{\rm jam}=1.48$. (c) Effective-area slope $\kappa_{\rm eff}$ extracted from the Frenkel--Ladd deviations, approaching $\kappa_{\rm jam}$ as $\lambda$ decreases; error bars are two standard errors.}
+\end{figure*}
+
+\paragraph*{3.12.12 construction.}
+For the 3.12.12 tiling with the entropy bound, the two constants follow from the single reference point $\lambda=1.93$, $P^*=0.735$, $T^*=0.06$: $\Delta S_{\rm B}\simeq0.13$ and $\Delta S_{\rm A}\simeq0.77$, with $v_{\rm t}$ the effective tiling area of Eq.~(\ref{eq:veff}) below. Equation~(\ref{eq:window}) then gives the window $0.681<P^*<0.750$ at $\lambda=1.93$, $T^*=0.06$. Figure~\ref{fig:window} compares the prediction with Frenkel--Ladd calculations at 29 state points (Appendix~\ref{app:points}). The predicted winner agrees with the calculation at 27 points; along the pressure scan at $\lambda=1.93$ the free-energy differences agree to within 0.01--0.03 $\kT$. The two disagreements lie at the low-$\lambda$ end of the band ($\lambda=1.75$ and $1.78$), where the A crystal is found in place of the predicted B crystal or tiling, and at two further points the tiling is tied with a crystal within two standard errors (Appendix~\ref{app:points}).
+
+\paragraph*{Temperature dependence.}
+The proportionality of the width to $T$ was tested with a separate set of 60 Frenkel--Ladd calculations at $\lambda=1.93$: A, B and the 3.12.12 tiling at five pressures, $0.64\le P^*\le0.77$, and four temperatures, $T^*=0.04$, $0.06$, $0.08$ and $0.10$ (Fig.~\ref{fig:tscan}). None of these enter the two constants. Multiplied by $\kT$, the differences fall on straight lines in $P$ whose slopes, $v_{\rm t}-v_{\rm B}$ and $v_{\rm t}-v_{\rm A}$, do not depend on $T$, and which are displaced rigidly by $-\kT\Delta S$: the measured slopes of $\Delta_{\rm tB}(P)$ are $12.5$, $8.3$ and $6.1$ at $T^*=0.04$, $0.06$ and $0.08$, against $12.5$, $8.4$ and $6.3$ from Eq.~(\ref{eq:DtB}). The boundaries obtained by interpolation are $P^*_{\rm tA}=0.699$, $0.681$, $0.663$ and $P^*_{\rm tB}=0.746$, $0.750$, $0.753$; Eq.~(\ref{eq:window}) gives $0.699$, $0.681$, $0.663$ and $0.744$, $0.749$, $0.754$. A straight line through the three measured A-side boundaries has slope $dP^*_{\rm tA}/dT^*=-0.89$, equal to $-\Delta S_{\rm A}/(v_{\rm A}-v_{\rm t})=-0.89$, and extrapolates at $T=0$ to $P^*=0.734$, the pressure at which the three enthalpies cross at this $\lambda$ [$P^*=e_{\rm t}/(v_{\rm A}-v_{\rm t})=0.734$]. The window therefore closes linearly onto the athermal degeneracy point, and its width, $0.047$, $0.069$ and $0.090$, is $1.15\,T^*$ within $0.003$. On the B side the entropic advantage is six times smaller and the measured slope, $0.19$, is correspondingly less well determined (predicted $0.25$). At $T^*=0.10$ the energy of the tiling lies above $e_{\rm t}$, so that the contact network is no longer intact, and the Frenkel--Ladd differences scatter by up to $0.1\,\kT$ about the straight lines; the boundaries found there ($0.642$ and $0.747$) are shown as open symbols and are not used.
+
+\paragraph*{Random tiling.}
+For the equilibrated random tiling with $s_\infty$ the window is wider. Linear interpolation of Frenkel--Ladd differences in pressure at $\lambda=1.93$ gives the boundaries $P^*_{\rm tA}=0.671(1)$ and $P^*_{\rm tB}=0.767(1)$ at $T^*=0.06$, and $P^*_{\rm tB}=0.776(1)$ at $T^*=0.08$, where the A-side boundary is estimated as $0.649$ from a single point and the thermodynamic slope. The slopes of $\Delta_{\rm tB}(P)$, $8.3(2)$ and $6.3(1)$, agree with $(v_{\rm t}-v_{\rm B})/\kT=8.31$ and $6.28$. The width grows from $0.097$ to $0.127$, a factor $1.31$ for a temperature ratio of $1.33$. The constants obtained from the reference point, $\Delta S_{\rm B}=0.27$ and $\Delta S_{\rm A}=0.92$, are the same at the two temperatures within $0.01$, and Eq.~(\ref{eq:window}) with these constants gives $0.671<P^*<0.767$ at $T^*=0.06$, in agreement with the measured boundaries. The difference between the values of $\Delta S_{\rm B}$ for the random tiling and for the 3.12.12 construction, $0.14$, equals $s_\infty-\ln5827/19$, as it must if the vibrational constant is the same.
+
+%=====================================================================
+\begin{figure*}[t]
+\includegraphics[width=0.85\textwidth]{figs/fig7.pdf}
+\caption{\label{fig:order}The tile composition equals the determinant of the phason strain. (a) The composition variable $\eta$ of Eq.~(\ref{eq:eta}) against $\det E$ obtained from the winding loops of the lift, for ideal structures (open symbols) and thermalized structures at $T^*=0.04$ and $0.08$ (filled). The inset zooms into the region near the twelvefold state. (b) The plane of the two irreducible components of the phason strain. Grey curves are lines of constant $\eta=|\alpha|^2-|\beta|^2$. The A crystal has a pure charge-6 strain, the B crystal (point group $C_2$) has both components, and the periodic approximants approach the twelvefold state $E=0$ along the charge-6 axis.}
+\end{figure*}
+
+\section{Rigidity: Overconstraint at \texorpdfstring{$\lamstar$}{lambda*}, isostatic jamming below}\label{sec:rigidity}
+%=====================================================================
+
+Below $\lamstar$ a $30^\circ$ rhombus of side $\lambda$ would have a short diagonal shorter than $\sigma$, so the tiling can only exist with its sides stretched to $\lamstar$; at first sight its area is pinned and the tiling should lose rapidly. The simulations show the opposite: below $\lamstar$ the tiling is \emph{more} stable than this estimate, by an amount proportional to $(\lamstar-\lambda)$ and to $P/T$.
+
+Constraint counting explains why. We fixed the contact graph of a periodic 3.12.12 network and minimized its area subject to core pairs $\ge1$ and all other pairs $\ge\lambda$ (so that the energy is unchanged). At $\lamstar$ 66 constraints are simultaneously active per dodecagon, against $2\times19-2+3=39$ degrees of freedom: the network is overconstrained by 27 redundant contacts. This redundancy is a consequence of the same geometric coincidence that makes A, B and C degenerate. Below $\lamstar$ the redundant contacts open, the active constraints drop to exactly the Maxwell count~\cite{Maxwell1864,Lubensky2015}, and the network compresses linearly [Fig.~\ref{fig:rigidity}(a,b)],
+\begin{equation}
+v_{\rm jam}(\lambda)=v_{\rm t}(\lamstar)-\kappa_{\rm jam}(\lamstar-\lambda),\qquad\kappa_{\rm jam}=1.48 .
+\end{equation}
+Above $\lamstar$ the network remains overconstrained (60 active constraints) and does not compress. Inserting an effective area
+\begin{equation}
+v_{\rm t}\to v_{\rm t}(\lamstar)-\kappa_{\rm eff}(\lamstar-\lambda)
+\label{eq:veff}
+\end{equation}
+into Eq.~(\ref{eq:window}) reproduces the free energies below $\lamstar$ with one additional measured slope: $\kappa_{\rm eff}$ is the same at $T^*=0.06$ and $0.08$ within error, as a $1/T$ scaling of the deviation requires, and decreases from $1.9$ near $\lamstar$ to $1.66$ at $\lambda=1.75$, towards $\kappa_{\rm jam}$ [Fig.~\ref{fig:rigidity}(c)]. The part beyond $\kappa_{\rm jam}$ is the extra vibrational entropy of the soft, isostatic network. The resulting band extends to $\lambda\simeq1.79$ at $T^*=0.06$ (Fig.~\ref{fig:window}); at $T^*=0.08$ a single state point at $\lambda=1.78$ is consistent with a band that reaches further. Above $\lamstar$ there is no compression; the modest additional stability found there (at $\lambda=1.96$) comes only from the extra rattling space of the detached core pairs of the rhombi. The asymmetry of the band about $\lamstar$ is thus a direct consequence of the asymmetry of constraint counting.
+
+%=====================================================================
+\begin{figure*}[t]
+\includegraphics[width=0.85\textwidth]{figs/fig8.pdf}
+\caption{\label{fig:coexistence}In direct coexistence an A crystal dissolves into the tiling at constant energy and constant phason strain. A slab of A crystal in contact with a hexlat tiling at $\lambda=1.93$, $P^*=0.735$, $T^*=0.06$ ($N=1968$). (a)--(c) Configurations after $10^3$, $2\times10^4$ and $4\times10^5$ sweeps (A triangles green, B triangles purple). (d) Profile of the local $\eta$ across the box at four times; the dashed line is the global value. (e) The global $\eta$ from tile counts, $\det E$ from the winding loops and the energy per particle (plotted as $-e/\varepsilon$) are constant: the transformation is a homogenization of a conserved phason strain, not a phase transition.}
+\end{figure*}
+
+\section{Order parameter: Phason strain}\label{sec:order}
+%=====================================================================
+
+All tiling phases at $\lamstar$ (A crystal, B crystal, hexlat, 3.12.12 and the twelvefold random tiling) are surfaces in the same four-dimensional lift; what distinguishes them is only their average slope, the phason strain $E=\partial\bm w/\partial\bm r$, where $\bm w$ is the perpendicular-space coordinate. This is the natural order parameter. Writing positions and perpendicular coordinates as complex numbers, $w=\alpha z+\beta\bar z$. A rotation by $\phi$ in physical space rotates perpendicular space by $5\phi$, so that
+\begin{equation}
+\alpha\to e^{4i\phi}\alpha,\qquad\beta\to e^{6i\phi}\beta .
+\end{equation}
+The strain thus splits into an irreducible component of rotational charge 4 and one of charge 6. Twelvefold symmetry forces $E=0$; a pure $\beta$ strain leaves sixfold symmetry, a pure $\alpha$ strain fourfold symmetry.
+
+The perpendicular area density of Eq.~(\ref{eq:composition}) is, for a linear lift $w=Ez$, exactly $\det E$. We define the composition variable
+\begin{equation}
+\eta\equiv\frac{\tfrac12\NR-\tfrac{\sqrt3}{4}\NA}{\tfrac12\NR+\tfrac{\sqrt3}{4}\NA},
+\label{eq:eta}
+\end{equation}
+which satisfies
+\begin{equation}
+\eta=\det E=|\alpha|^2-|\beta|^2 .
+\label{eq:identity}
+\end{equation}
+We measured $\eta$ from tile counts and $E$ independently from the winding loops of the lift (Appendix~\ref{app:methods}). The identity holds to machine precision for ideal structures and, as Fig.~\ref{fig:order}(a) shows, for thermalized structures as well; the reason that it survives thermal disorder is topological (Sec.~\ref{sec:topology}). Table~\ref{tab:strain} lists the strains of the known structures. The A crystal ($\eta=-1$) carries a pure charge-6 strain, the B crystal ($\eta=+1$) both components, and the 3.12.12 approximant a small charge-6 strain $|\beta|=(2-\sqrt3)^2$.
+
+\begin{table}[b]
+\caption{\label{tab:strain}Phason strain of the tilings at $\lamstar$ (in units of the tile side); $\alpha$ has rotational charge 4 and $\beta$ charge 6.}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+structure & $\eta$ & $|\alpha|$ & $|\beta|$\\
+\hline
+A crystal & $-1$ & 0 & 1\\
+3.12.12 & $-(2-\sqrt3)^4$ & 0 & $(2-\sqrt3)^2$\\
+2nd-order approx. & $-(2-\sqrt3)^8$ & 0 & $(2-\sqrt3)^4$\\
+twelvefold tiling & 0 & 0 & 0\\
+hexlat, rows & $(2-\sqrt3)^2$ & $4-2\sqrt3$ & $2\sqrt3-3$\\
+B crystal & $+1$ & 2 & $\sqrt3$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Because the enthalpy is linear in composition and composition is $\eta$, pressure couples linearly to $\eta$: near coexistence the conjugate field is $h=(P-\Pt)|\partial v/\partial\eta|$ with $|\partial v/\partial\eta|=0.634\,\sigma^2$ at $\lamstar$. With an entropic phason stiffness the free energy per particle reads
+\begin{equation}
+\frac{\Delta F}{N}=\frac{\kT}{2}\left(K_\alpha|\alpha|^2+K_\beta|\beta|^2\right)-h\,\eta ,
+\end{equation}
+so the twelvefold state is locally stable for $-\kT K_\beta/2<h<\kT K_\alpha/2$, a window whose width is again proportional to $T$. This is Eq.~(\ref{eq:window}) in the language of the order parameter. The transfer matrices of Sec.~\ref{sec:entropy}, evaluated with tilted boundary conditions, give a mean stiffness $\bar K=1.76(2)$ for the three largest cylinders. The edges of the twelvefold phase in Fig.~\ref{fig:window} are first-order transitions to the distant crystals ($\eta=\pm1$), which Eq.~(\ref{eq:window}) locates without reference to the stiffness.
+
+A family of periodic approximants with decreasing strain follows from the units of $\mathbb{Z}[\sqrt3]$ (Appendix~\ref{app:approximants}). The 3.12.12 lattice has dodecagon spacing $\lambda\cot15^\circ=(2+\sqrt3)\lambda$ and strain $|\beta_1|=(2-\sqrt3)^2\simeq0.072$, set by the Galois conjugate $(2-\sqrt3)$ of its lattice vector, and inflation by $2+\sqrt3$ gives $|\beta_n|=(2-\sqrt3)^{2n}$. The substitution matrix of the inflation, $\begin{pmatrix}7&8\\6&7\end{pmatrix}$, has the Pisot eigenvalues $(2\pm\sqrt3)^2$, and its Perron--Frobenius eigenvector gives $\NA/\NR=2/\sqrt3$, the symmetric composition of Eq.~(\ref{eq:composition}).
+
+%=====================================================================
+\begin{figure*}[t]
+\includegraphics[width=0.85\textwidth]{figs/fig9.pdf}
+\caption{\label{fig:defects}Defects are bound phason dislocations that unbind when order is lost. (a) Configuration at $T^*=0.12$ ($N=2299$) in which every face of the shoulder-contact graph with non-zero holonomy is filled (red: $n=1$, blue: $n=2$, black: non-unit); defects come in pairs. (b) Zoom on the boxed pair in (a): A triangles (green), rhombi (purple), defect faces (red, thick outline) and faces merged by a missing thermal contact, which have zero holonomy (grey). The two defect faces, of three and six triangles, carry opposite Burgers vectors; arrows show $\bpar$ (magnified $1.6\times$), dotted red lines are core contacts and grey discs the hard cores. (c) Burgers vectors of the unit defects in the melting scans (marker area proportional to the number; 11\,173 of 13\,553 defects): they lie on the line $|\bpar||\bperp|=1$, mainly at $n=1$ ($\bpar$ is a core-contact vector) and $n=2$; ordinary dislocations ($n=0$) are rare. (d) Defect density, (e) fraction of defects bound in cancelling nearest-neighbour pairs (points with at least 15 defects) and (f) twelvefold orientational correlation $g_{12}(r=10)$, for two initial states and two system sizes ($4\times10^5$ sweeps per temperature, last five of ten snapshots, one run per point). The shaded band marks the interval in which order is lost; it is lost at a higher temperature in the larger system.}
+\end{figure*}
+
+\section{Topological sectors and conservation}\label{sec:topology}
+%=====================================================================
+
+\subsection{Height field and winding sectors}
+Assigning to each shoulder contact of direction $\zeta^k$ the perpendicular step $\zeta^{5k}$ defines a two-component height field $\bm w(\bm r)$, the multi-component generalization of the height function of lozenge tilings. In a defect-free tiling the field is \emph{flat}: the perpendicular steps around every tile sum to zero, so $\bm w$ is path independent. Topological information resides in holonomies. On a torus the holonomies $W_{1,2}\in\Zz$ of the two box cycles define a winding sector; local moves deform loops continuously and cannot change it, and the global strain $E=W^\perp(W^\parallel)^{-1}$ is a function of the sector.
+
+\subsection{A null Lagrangian}
+The density of $\eta$ is the Jacobian of the lift,
+\begin{equation}
+\det\nabla\bm w=\partial_i\!\left(\tfrac12\epsilon_{ij}\epsilon_{ab}\,w_a\,\partial_jw_b\right),
+\label{eq:nullL}
+\end{equation}
+a total derivative, with the same structure as the skyrmion density $\hat{\bm n}\cdot(\partial_x\hat{\bm n}\times\partial_y\hat{\bm n})$ of two-dimensional magnets~\cite{Nagaosa2013}: both are pull-backs of an area form, here of the perpendicular plane. Writing $\bm w=E\bm r+\tilde{\bm w}$ with $\tilde{\bm w}$ periodic, the fluctuation part integrates to zero and
+\begin{equation}
+\eta=\frac1{\mathcal A}\int\det\nabla\bm w\,d^2r=\det E
+\end{equation}
+holds for \emph{every} defect-free configuration of area $\mathcal A$, however disordered. Because the target space is a plane rather than a sphere, the topological charge is not an integer but an element of $\mathbb{Z}[\sqrt3]$: the box area $\tfrac12\NR+\tfrac{\sqrt3}{4}\NA$ and its Galois conjugate are both fixed by the sector, so $\NA$ and $\NR$ separately, and with them the energy, are topological invariants. In particular the energy of a defect-free configuration at fixed winding cannot change, whatever the dynamics.
+
+\subsection{Homogenization in direct coexistence}
+This has a striking consequence for direct-coexistence simulations. An A crystal slab in contact with a hexlat tiling ($N=1968$, $\lambda=1.93$, $P^*=0.735$, $T^*=0.06$) dissolves into the tiling: no region is classified as A crystal after $5\times10^4$ sweeps, and after $2\times10^5$ sweeps the A fractions of the two halves of the box, initially $0.94$ and $0.30$, are equal ($0.56$ and $0.57$; Fig.~\ref{fig:coexistence}). One might read this as evidence that the tiling is the more stable phase. It is not: the global $\eta$ and $\det E$ stay at $-0.4195$ to five digits throughout the run, no defect appears, and the energy per particle stays at $0.4146\,\varepsilon$ apart from single thermal excitations. Across a planar interface the two strains must be rank-one compatible (the Hadamard condition of martensite theory~\cite{Ball1987}); $\det$ is affine along rank-one lines, so the area average of $\eta$ equals $\det\bar E$ for any compatible laminate. Since the configurational entropy $s(E)$ is concave, Jensen's inequality favours a uniform strain at fixed average; the A slab dissolves because \emph{mixing} the strain increases entropy at zero energy cost. The product tiling carries the inherited average strain, here $|\alpha|=0.290$ and $|\beta|=0.710$, a charge-6-dominated, A-rich tiling. The homogenization time grows with the slab width (a few thousand sweeps for $N=280$), as expected for a diffusive process. Phase stability in such systems must therefore be decided by free energies, not by direct coexistence.
+
+%=====================================================================
+\section{Defects and melting}\label{sec:defects}
+%=====================================================================
+
+\subsection{Burgers vectors in \texorpdfstring{$\Zz$}{Z[zeta12]}}
+A topological defect is a face of the shoulder-contact graph with non-zero holonomy,
+\begin{equation}
+\bm b=\sum_{\partial\,\rm face}\zeta^{k}\ \in\ \Zz,
+\end{equation}
+which we reduce with $\zeta^4=\zeta^2-1$ to an \emph{integer} four-vector in the basis $(1,\zeta,\zeta^2,\zeta^3)$; its physical and perpendicular parts are $\bpar=\sum_jb_j\zeta^j$ and $\bperp=\sum_jb_j\zeta^{5j}$. This is an instance of the general classification of defects by the fundamental group of the order-parameter space, here a four-torus~\cite{Mermin1979,Socolar1986}, with the additional ring structure that a $30^\circ$ rotation acts by multiplication by $\zeta$. The field norm $\mathrm{Nm}(\bm b)=|\bpar|^2|\bperp|^2$ is a rational integer and the total Burgers vector of a periodic box vanishes; both serve as exact checks of the measurement and were satisfied in every configuration we analysed.
+
+\subsection{Phason dislocations}
+The elastic energy of an isolated dislocation scales as $(K_u|\bpar|^2+K_w|\bperp|^2)\ln(R/a)$, with $K_u$ the phonon and $K_w$ the phason stiffness. The units of $\Zz$ that minimize $|\bpar|$ are $\zeta^k(1-\zeta)^n$, with
+\begin{equation}
+|\bpar|=(2\sin15^\circ)^n,\qquad|\bperp|=(2\sin75^\circ)^n .
+\end{equation}
+For $n=1$, $\bpar$ is precisely the short diagonal of a rhombus, i.e.\ a core-contact vector of length $\sigma$. Comparing costs, $n=1$ beats an ordinary dislocation ($n=0$) when $K_u/K_w>3.73$, and $n=2$ beats $n=1$ when $K_u/K_w>51.9$. In a hard-contact system the phonon stiffness is large compared with the entropic phason stiffness, so we predict that defects are nearly pure phason dislocations with $n=1$ or 2. Figure~\ref{fig:defects}(c) confirms this. Of the 13\,553 defects found in the melting scans at the two system sizes, 11\,173 are units, and in the solid ($T^*\le0.12$) 89--100\,\% are units with $n=1$ or 2, with $n=2$ more frequent than $n=1$ (by a factor $1.7$ overall). Ordinary dislocations ($n=0$) account for 1--3\,\%. Non-unit defects (2380 in total, mostly of norm 4 and 13) make up about a fifth of the defects in the fluid and at most 10\,\% in the solid. The inflation factor of the approximants, $2+\sqrt3=(2\sin75^\circ)^2$, thus reappears in the hierarchy of Burgers vectors.
+
+\subsection{Melting and unbinding}
+In the solid most defects occur in pairs whose Burgers vectors cancel. When order is lost, the fraction of defects in cancelling nearest-neighbour pairs drops from 0.6--1.0 to about 0.1 and the defect density rises by an order of magnitude [Fig.~\ref{fig:defects}(d,e)]. Orientational and translational order vanish together, and we find no intermediate phase with orientational order only, in contrast to the two-step melting of hard disks~\cite{Halperin1978,Young1979,Bernard2011,Strandburg1988}. The temperature at which this happens within $4\times10^5$ sweeps depends on the size of the system. For $N=931$ order is lost at $T^*\simeq0.12$: at $T^*=0.125$ $g_{12}(r=10)$ of the 3.12.12 start has fallen to $0.08$ and the defect density has reached $0.09$ per particle. For $N=2299$ the same run retains $g_{12}(r=10)=0.48$ with a defect density of about $0.025$, with $0.41$ of the defects in cancelling pairs, and only at $T^*=0.13$ does $g_{12}(r=10)$ decay (from $0.48$ to $0.34$ over the last $2\times10^5$ sweeps) while the defect density doubles; at $T^*=0.14$ it is still decaying at the end of the run, and at $T^*=0.15$ the two sizes agree [Fig.~\ref{fig:defects}(f)]. The solid-state results do not depend on size: for $T^*\le0.115$ the paired fraction is 0.6--1.0 at both sizes, and of the 405 defects found there at $N\simeq2300$, 98\,\% are units with $n=1$ or $2$. A decay that sets in later in the larger system, at a defect density that is still low, is what nucleation of the disordered state by a rare event would give, and points to a first-order transition with a superheated tiling; we therefore quote only the interval $0.12\lesssim T^*_{\rm m}\lesssim0.13$ for the limit of the ordered state on these time scales.
+
+\subsection{Topological protection}
+The temperature dependence of the defect density in the solid corresponds to a pair creation energy of order $1$--$2\,\varepsilon$ (estimated from the densities at $T^*=0.11$ and $0.12$ for $N\simeq2300$). At the temperatures of the free-energy calculations, $T^*\le0.08$, the Boltzmann factor is then below $10^{-5}$; the winding sector, and with it $\eta$ and the energy, is conserved for all practical purposes. This is why $\eta$ does not respond to pressure in simulations: changing it requires creating dislocation pairs and moving them around the box.
+
+%=====================================================================
+\section{Discussion}\label{sec:discussion}
+%=====================================================================
+
+The HCSS model is a caricature of core--corona particles, and it is worth stating where its assumptions are physically reasonable and how they enter. The model needs only two ingredients: a core that cannot be compressed and a corona whose energy is nearly independent of overlap until the cores touch. Dendritic and block-copolymer micelles, whose corona chains are expelled from the overlap region at roughly constant cost, satisfy both approximately~\cite{Zeng2004,Fischer2011,Ziherl2001}. Under these two conditions our results depend only on geometry: the selection of ratios on the ratio $\lambda$ of the two lengths, the degeneracy and the overconstraint at $\lamstar$ on the identity $\lambda^{*2}=2+\sqrt3$, and the window of Eq.~(\ref{eq:window}) on contact areas and two entropic constants. A softer corona would smear the energy steps, but as long as the softening is small compared with $\kT$ at the relevant temperatures, Eq.~(\ref{eq:freevolume}) and therefore Eq.~(\ref{eq:window}) remain valid; the linear growth of the window with temperature is then a testable signature of entropic stabilization. The experimentally accessible prediction is that a twelvefold random tiling of triangles and $30^\circ$ rhombi (in which squares appear only as alternative readings) should appear for corona-to-core ratios between about 1.8 and 1.97, between a hexagonal crystal at low pressure and a stripe crystal at high pressure, with a window that opens with temperature.
+
+The relation to earlier work on the same model deserves a comment. The phase diagram of Ref.~\cite{Pattabhiraman2017c} at $\lambda=1.95$ shows a reentrant fluid between the low-density hexagonal phase (our A crystal) and the stripe phase (our B crystal) at $T^*=0.12$. This is where the present tiling lies, and $0.12\lesssim T^*\lesssim0.13$ is where we find it to lose its order; the tiling phase is therefore expected just below the temperature range of that study. Our free-energy comparison includes the two neighbouring crystals and, through the melting scans, the fluid; the honeycomb, sigma and denser hexagonal phases of Ref.~\cite{Pattabhiraman2017c} occur at higher pressures and were not considered.
+
+Three insights go beyond the specific model. First, \emph{degeneracy and rigidity are linked}: the coincidence that makes three tiles degenerate also makes the network overconstrained, and the release of redundant contacts below the special point lets the phase survive far from it. We expect the same asymmetry at the other three selected ratios. Second, \emph{the order parameter of a random-tiling phase is a strain whose determinant is a topological density}. The identity $\eta=\det E$ turns composition, energy and the response to pressure into statements about winding sectors, and it constrains direct-coexistence simulations of tiling phases by a conservation law. Third, \emph{the arithmetic of the tiling controls its defects}: Burgers vectors live in $\Zz$, the cheapest are units, and the same unit $2+\sqrt3$ governs both the approximant hierarchy and the defect hierarchy.
+
+Several questions remain open. The phason stiffness is known only as a mean value from cylinders of moderate circumference; its two components and their size dependence would allow a quantitative comparison with the spinodal estimate. The nature of the melting transition requires larger systems and longer runs. Finally, the same programme (lift criterion, closed-form window, strain order parameter, topological defects) can be applied to the $\sqrt2$, $\varphi$ and $2\sin40^\circ$ ratios.
+
+%=====================================================================
+\section{Conclusions}
+%=====================================================================
+
+At the shoulder-to-core ratio $\lamstar=2\cos15^\circ$ the hard-core square-shoulder model has a zero-temperature triple point at which all tilings by shoulder-contact triangles and $30^\circ$ rhombi are degenerate. The configurational entropy of this low-density tiling outweighs the larger vibrational entropy of the competing stripe crystal, and in the hard-contact limit its stability window follows in closed form, with a width proportional to temperature. The phason strain is the order parameter; its determinant equals the tile composition exactly, which makes composition and energy topological invariants and pressure the conjugate field. Below $\lamstar$ the overconstrained network becomes isostatic and extends the stability band, and defects are phason dislocations whose Burgers vectors are units of $\Zz$. These results connect the stability of a soft-matter quasicrystal to rigidity, arithmetic and topology through quantitative predictions that depend only on the ratio of the two length scales.
+
+\begin{acknowledgments}
+This work was supported by the National Research Foundation of Korea (NRF) grant funded by the Korea government (MSIT) (No.\ NRF-2023R1A2C1006050). The author used Claude (Anthropic; Claude Fable 5.2 and Opus 5.5, accessed September--December 2026) for assistance with code development, figure preparation and drafting of the text. The author reviewed and verified all content and takes full responsibility for it.
+\end{acknowledgments}
+
+\section*{Data availability}
+\todobox{Deposit the repositories \texttt{cywon-commits/hardcore\_square\_shoulder} and \texttt{cywon-commits/hcss\_lambda\_star} on Zenodo and insert the DOI below (placeholder: 10.5281/zenodo.XXXXXXX).}
+The simulation and analysis codes and the data that support the findings of this article are openly available at Zenodo, \textcolor{red}{DOI 10.5281/zenodo.XXXXXXX}.
+
+\begin{figure*}[t]
+\includegraphics[width=0.75\textwidth]{figs/figB1.pdf}
+\caption{\label{fig:dodecagon}One representative filling of each symmetry class of the regular dodecagon at $\lamstar$ (A triangles green, $30^\circ$ rhombi purple), with mirror axes (dashed) and rotation axes (centre symbol); the numbers give fillings and, in parentheses, orbits. The unique $D_{12}$ filling is the twelvefold star; the $C_6$, $C_4$ and $C_3$ fillings are chiral.}
+\end{figure*}
+
+\appendix
+
+%=====================================================================
+\section{Methods}\label{app:methods}
+%=====================================================================
+
+\paragraph*{Monte Carlo.} Isothermal--isobaric (NPT) Monte Carlo with single-particle displacements and box moves ($\ln L_x$, $\ln L_y$ and shear), cell lists and incremental energies. For tilings at $\lamstar$ we added a $30^\circ$ hexagon flip (point reflection of the interior vertex of a $30^\circ$ hexagon) with acceptance $\min[1,(n_{\rm old}/n_{\rm new})e^{-\Delta U/\kT}]$, where $n$ is the number of flippable hexagons; detailed balance was verified numerically. One sweep is $N$ displacement attempts and one box move.
+
+\paragraph*{Free energies.} Frenkel--Ladd integration with an Einstein-molecule reference (particle 0 fixed)~\cite{Vega2007}, 14 Gauss--Legendre nodes in the logarithm of the spring constant between $0.05$ and $3\times10^4\,\kT/\sigma^2$ (the upper limit is raised adaptively when needed), with 2000 equilibration and 8000 sampling sweeps per node. The reference sites are the averaged positions of an NPT run of $5\times10^4$ sweeps. Compression of the tiling below $\lamstar$ relaxes much more slowly than expansion, so NPT runs were started below the equilibrium area (crystals from $v_0+2\kT/P$, tilings from the jammed structure at $v_0+0.8\times2\kT/P$). Statistical errors are standard errors from ten block averages. Runs whose area drifted by more than $0.005$ in the second half of the NPT stage were repeated. System sizes are $N=931$ for the 3.12.12 tiling, $N=924$ for the A and B crystals compared with it, and those of Table~\ref{tab:fl} otherwise. The 3.12.12 tilings were built with fillings drawn at random from the 5827 fillings for $\lambda\ge1.93$ and with a single jammed filling for $\lambda<1.93$.
+
+\paragraph*{Random tilings.} Twelvefold random tilings were sampled on the second-order approximant ($N=1590$) with three tiling-preserving moves: the hexagon flip, a second four-tile move that shifts one interior vertex of an asymmetric hexagon (2 A + 2 R), and refills of regular dodecagons from the 5827 fillings with a state-independent proposal. All moves conserve the number of costly pairs and the winding sector. Four samples of 4000 sweeps were used, at least 16 integrated autocorrelation times of the number of regular dodecagons.
+
+\paragraph*{Transfer matrices.} The row-to-row transfer matrix of the triangle--rhombus tiling was generated for cylinders with period $P\in\Zz$, $|P|/\lambda=3.73$, $4.63$, $5.28$, $5.62$, $6.46$, $7.21$ and $7.46$ (664 to $1.6\times10^6$ boundary states), and its largest eigenvalue was obtained by power iteration. The entropies per particle at zero field are $0.6417$, $0.6158$, $0.6142$, $0.6099$, $0.6067$, $0.6049$ and $0.6028$. A C++ generator was checked bit by bit against an independent reference implementation on the five smallest cylinders. Stiffnesses were obtained from the dependence of the largest eigenvalue on a tilt field.
+
+\paragraph*{Jamming.} For a periodic cell with one dodecagon (and up to nine dodecagons with mixed fillings, which give the same slope) we minimized the cell area over particle positions and cell shape by sequential quadratic programming, subject to core pairs $\ge1$ and all other pairs $\ge\lambda$.
+
+\begin{figure*}[t]
+\includegraphics[width=0.75\textwidth]{figs/figC1.pdf}
+\caption{\label{fig:approximants}Inflation by $2+\sqrt3$ generates periodic approximants with vanishing phason strain. (a) One of the 20 fillings of the inflated triangle (side $2+\sqrt3$), 7 A triangles and 6 rhombi. (b) A filling of the inflated dodecagon (180 A triangles, 156 rhombi). Dashed: the straight outlines that the inflated sides replace. (c) The inflated side is the palindromic, zero-area polyline $[0^\circ,30^\circ,-90^\circ,30^\circ,0^\circ]$, so that neighbouring inflated tiles fit without orientation marks and areas are preserved. (d,e) Diffraction after random hexagon flips (300 sweeps): the residual sixfold harmonic $h_6$ of the main ring falls from 0.09 for 3.12.12 to 0.02 for the second-order approximant. (f) Occupation of the six shoulder-contact direction classes.}
+\end{figure*}
+
+\paragraph*{Order parameters.} Shoulder contacts are pairs at distance $\lambda-0.06<r<\lambda+0.10+2\kT/(P\lambda)$ that satisfy the Gabriel condition (no third particle inside the circle with the pair as diameter); A and B tile sides always pass, whereas two collinear core steps are rejected. Contact directions are quantized to $30^\circ$ classes relative to a global orientation plus a small local deviation, once per contact. $\eta$ is computed exactly from the number of costly pairs $\NR$ and Euler's relation $\NA=2N-2\NR$. The lift is constructed by breadth-first search over shoulder contacts; loops that wind around the box give $E$ by least squares. The thermalized structures of Fig.~\ref{fig:order}(a) are NPT runs of $10^5$ sweeps ($N\simeq900$) at $\lambda=1.93$ and $P^*=0.735$ started from the A, B, row, hexlat and 3.12.12 structures, analysed after $5\times10^4$ and $10^5$ sweeps; the largest deviation, $|\eta-\det E|=0.003$, occurs for the row structure at $T^*=0.08$, where the lift meets defect edges.
+
+\paragraph*{Burgers vectors.} Faces of the shoulder-contact graph are obtained by merging Delaunay triangles across non-contact edges. The holonomy of each face is accumulated as a sum of $\zeta^k$ and reduced to integers with $\zeta^4=\zeta^2-1$.
+
+\paragraph*{Melting scans.} NPT runs of $4\times10^5$ sweeps at $\lambda=1.93$, $P^*=0.735$ and eight temperatures between $T^*=0.10$ and $0.15$, started from the hexlat and from the 3.12.12 tiling ($N=931$), one run per temperature and initial state. Configurations were stored every $4\times10^4$ sweeps and the last five were analysed. The scan was repeated (without $T^*=0.135$, with $T^*=0.115$ added) with $N=2299$ (3.12.12 start) and $N=2109$ (hexlat start).
+
+%=====================================================================
+
+
+\section{Symmetry classification of the dodecagon fillings}\label{app:dodecagon}
+%=====================================================================
+
+The dihedral group $D_{12}$ of the dodecagon (12 rotations, 12 mirrors) acts on the 5827 fillings, and each filling is characterized by its stabilizer, the subgroup that leaves it invariant. By the orbit--stabilizer theorem a filling with stabilizer $G_x$ belongs to an orbit of $24/|G_x|$ symmetry-related fillings, and Burnside's lemma, $\#\text{orbits}=\tfrac1{24}\sum_{g}\mathrm{Fix}(g)$, provides an exact check. Table~\ref{tab:dodecagon} and Fig.~\ref{fig:dodecagon} summarize the classification, which yields 260 orbits. Three features stand out. First, exactly one filling is fully symmetric: the twelve rhombi meet with their $30^\circ$ corners at the centre and the twelve triangles form the rim; it is the only filling invariant under a $30^\circ$ rotation and is the natural local environment of a twelvefold centre. Second, the fillings with three-, four- or sixfold rotational symmetry are all chiral: there are no fillings with point group $D_3$, $D_4$ or $D_6$. Third, the degeneracy is dominated by fillings without any symmetry, 5496 of 5827 (94\,\%), which account for 229 of the 260 orbits.
+
+\begin{table}[t]
+\caption{\label{tab:dodecagon}Symmetry classification of the 5827 fillings of the regular dodecagon at $\lamstar$ by their stabilizer in $D_{12}$. For $D_1$ the mirror passes through side midpoints (132 fillings) or through vertices (120).}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+stabilizer & elements & orbit size & fillings & orbits\\
+\hline
+$D_{12}$ & 12 rot., 12 mirrors & 1 & 1 & 1\\
+$C_6$ & $60^\circ$ rotation & 4 & 4 & 1\\
+$C_4$ & $90^\circ$ rotation & 6 & 6 & 1\\
+$D_2$ & $180^\circ$ rot., 2 mirrors & 6 & 12 & 2\\
+$C_3$ & $120^\circ$ rotation & 8 & 8 & 1\\
+$C_2$ & $180^\circ$ rotation & 12 & 48 & 4\\
+$D_1$ & 1 mirror & 12 & 252 & 21\\
+$C_1$ & identity & 24 & 5496 & 229\\
+\hline
+total & & & 5827 & 260\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{table*}[t]
+\caption{\label{tab:points}Frenkel--Ladd free-energy differences per particle between the 3.12.12 tiling and the B and A crystals, $\Delta_{\rm tB}$ and $\Delta_{\rm tA}$ (in units of $\kT$, one standard error in parentheses), the structure of lowest free energy, and the prediction of Eq.~(\ref{eq:window}). A tie ($\approx$) means that the two lowest structures differ by less than two standard errors. $N=931$ for the tiling.}
+\begin{ruledtabular}
+\begin{tabular}{cccddll}
+$\lambda$ & $P^*$ & $T^*$ & \multicolumn{1}{c}{$\Delta_{\rm tB}$} & \multicolumn{1}{c}{$\Delta_{\rm tA}$} & lowest & predicted\\
+\hline
+1.75 & 0.951 & 0.06 & -0.092(18) & +0.602(16) & A & A\\
+1.75 & 0.986 & 0.06 & +0.149(12) & +0.266(14) & A & B\\
+1.75 & 1.021 & 0.06 & +0.390(16) & -0.059(16) & B & B\\
+1.78 & 0.893 & 0.06 & -0.256(12) & +0.452(10) & A & A\\
+1.78 & 0.928 & 0.06 & -0.010(16) & +0.096(17) & A & tiling\\
+1.78 & 0.963 & 0.06 & +0.244(15) & -0.253(16) & B & B\\
+1.80 & 0.858 & 0.06 & -0.351(14) & +0.358(14) & A & A\\
+1.80 & 0.893 & 0.06 & -0.093(16) & -0.006(14) & tiling$\approx$A & tiling\\
+1.80 & 0.928 & 0.06 & +0.151(14) & -0.388(14) & B & B\\
+1.85 & 0.778 & 0.06 & -0.545(13) & +0.192(14) & A & A\\
+1.85 & 0.813 & 0.06 & -0.270(14) & -0.223(12) & tiling & tiling\\
+1.85 & 0.848 & 0.06 & -0.011(8) & -0.648(8) & tiling$\approx$B & tiling\\
+1.90 & 0.735 & 0.06 & -0.441(12) & -0.232(15) & tiling & tiling\\
+1.91 & 0.728 & 0.06 & -0.387(8) & -0.322(12) & tiling & tiling\\
+1.92 & 0.721 & 0.06 & -0.337(10) & -0.400(10) & tiling & tiling\\
+1.92 & 0.735 & 0.06 & -0.230(12) & -0.603(12) & tiling & tiling\\
+1.93 & 0.660 & 0.06 & -0.746(10) & +0.287(11) & A & A\\
+1.93 & 0.700 & 0.06 & -0.415(11) & -0.278(12) & tiling & tiling\\
+1.93 & 0.735 & 0.06 & -0.119(12) & -0.777(14) & tiling & tiling\\
+1.93 & 0.760 & 0.06 & +0.076(14) & -1.140(12) & B & B\\
+1.94 & 0.702 & 0.06 & -0.282(12) & -0.469(5) & tiling & tiling\\
+1.96 & 0.676 & 0.06 & -0.262(16) & -0.392(6) & tiling & tiling\\
+1.96 & 0.735 & 0.06 & +0.264(10) & -1.272(8) & B & B\\
+1.78 & 0.916 & 0.08 & -0.180(15) & -0.085(14) & tiling & tiling\\
+1.90 & 0.735 & 0.08 & -0.350(15) & -0.371(16) & tiling & tiling\\
+1.92 & 0.721 & 0.08 & -0.276(17) & -0.492(16) & tiling & tiling\\
+1.93 & 0.700 & 0.08 & -0.338(10) & -0.411(9) & tiling & tiling\\
+1.93 & 0.735 & 0.08 & -0.113(14) & -0.775(14) & tiling & tiling\\
+1.93 & 0.770 & 0.08 & +0.106(12) & -1.156(9) & B & B\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+
+%=====================================================================
+
+\section{Periodic approximants}\label{app:approximants}
+%=====================================================================
+
+We constructed the second-order approximant explicitly [Fig.~\ref{fig:approximants}(a)--(c)]. The inflated side must be a palindromic polyline of tile sides with zero signed area, and the shortest such polyline, $[0^\circ,30^\circ,-90^\circ,30^\circ,0^\circ]$, is unique. With these sides the inflated triangle has 20 fillings (7 A + 6 R) and the inflated rhombus 23 (8 A + 7 R), which gives the substitution matrix quoted in Sec.~\ref{sec:order}; the same inflation therefore also generates deterministic, self-similar tilings by A triangles and $30^\circ$ rhombi alone. Rotating the dodecagon fillings by multiples of $30^\circ$ in successive cells equalizes the six rhombus orientations. The resulting approximant ($N=1590$) has $\NA/\NR=194/168=1.1548$, which agrees with the symmetric value $2/\sqrt3$ of Eq.~(\ref{eq:composition}) to $10^{-4}$, and strain $(2-\sqrt3)^4\simeq0.005$. After 300 sweeps of hexagon flips its diffraction shows twelve main peaks on a diffuse ring with a sixfold residue of only 0.02, and its contact directions are equally populated to within $\pm0.004$ [Fig.~\ref{fig:approximants}(d)--(f)].
+
+%=====================================================================
+\section{Frenkel--Ladd state points}\label{app:points}
+%=====================================================================
+
+Table~\ref{tab:points} lists the 29 state points of Fig.~\ref{fig:window}. The tiling is the 3.12.12 tiling with the entropy bound $\ln5827/19$; the calculations were made with an earlier, incomplete list of 4421 fillings, which affects only the configurational term, and the values in the table include the exact correction $-\ln(5827/4421)/19=-0.0145$. The correction changes no winner outside two standard errors; it turns two former narrow crystal wins into ties, marked in the table.
+
+%=====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Shechtman1984} \href{https://doi.org/10.1103/PhysRevLett.53.1951}{D. Shechtman, I. Blech, D. Gratias, and J. W. Cahn, Phys. Rev. Lett. \textbf{53}, 1951 (1984).}
+\bibitem{Levine1984} \href{https://doi.org/10.1103/PhysRevLett.53.2477}{D. Levine and P. J. Steinhardt, Phys. Rev. Lett. \textbf{53}, 2477 (1984).}
+\bibitem{Steurer2018} \href{https://journals.iucr.org/a/issues/2018/01/00/ib5056/}{W. Steurer, Acta Crystallogr. A \textbf{74}, 1 (2018).}
+\bibitem{Zeng2004} \href{https://doi.org/10.1038/nature02368}{X. Zeng, G. Ungar, Y. Liu, V. Percec, A. E. Dulcey, and J. K. Hobbs, Nature \textbf{428}, 157 (2004).}
+\bibitem{Hayashida2007} \href{https://doi.org/10.1103/PhysRevLett.98.195502}{K. Hayashida, T. Dotera, A. Takano, and Y. Matsushita, Phys. Rev. Lett. \textbf{98}, 195502 (2007).}
+\bibitem{Fischer2011} \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3033264}{S. Fischer, A. Exner, K. Zielske, J. Perlich, S. Deloudi, W. Steurer, P. Lindner, and S. F\"orster, Proc. Natl. Acad. Sci. USA \textbf{108}, 1810 (2011).}
+\bibitem{Talapin2009} \href{https://doi.org/10.1038/nature08439}{D. V. Talapin, E. V. Shevchenko, M. I. Bodnarchuk, X. Ye, J. Chen, and C. B. Murray, Nature \textbf{461}, 964 (2009).}
+\bibitem{HajiAkbari2009} \href{https://doi.org/10.1038/nature08641}{A. Haji-Akbari, M. Engel, A. S. Keys, X. Zheng, R. G. Petschek, P. Palffy-Muhoray, and S. C. Glotzer, Nature \textbf{462}, 773 (2009).}
+\bibitem{Young1977} \href{https://doi.org/10.1103/PhysRevLett.38.1213}{D. A. Young and B. J. Alder, Phys. Rev. Lett. \textbf{38}, 1213 (1977).}
+\bibitem{Jagla1998} \href{https://doi.org/10.1103/PhysRevE.58.1478}{E. A. Jagla, Phys. Rev. E \textbf{58}, 1478 (1998).}
+\bibitem{Malescio2003} G. Malescio and G. Pellicane, Nat. Mater. \textbf{2}, 97 (2003).
+\bibitem{Pattabhiraman2015} \href{https://doi.org/10.1063/1.4934499}{H. Pattabhiraman, A. P. Gantapara, and M. Dijkstra, J. Chem. Phys. \textbf{143}, 164905 (2015).}
+\bibitem{Dotera2014} \href{https://doi.org/10.1038/nature12938}{T. Dotera, T. Oshiro, and P. Ziherl, Nature \textbf{506}, 208 (2014).}
+\bibitem{Barkan2011} \href{https://doi.org/10.1103/PhysRevB.83.172201}{K. Barkan, H. Diamant, and R. Lifshitz, Phys. Rev. B \textbf{83}, 172201 (2011).}
+\bibitem{Engel2007} \href{https://doi.org/10.1103/PhysRevLett.98.225505}{M. Engel and H.-R. Trebin, Phys. Rev. Lett. \textbf{98}, 225505 (2007).}
+\bibitem{Lifshitz1997} \href{https://doi.org/10.1103/PhysRevLett.79.1261}{R. Lifshitz and D. M. Petrich, Phys. Rev. Lett. \textbf{79}, 1261 (1997).}
+\bibitem{Pattabhiraman2017} \href{https://dspace.library.uu.nl/bitstream/1874/348263/1/Phase.pdf}{H. Pattabhiraman and M. Dijkstra, J. Chem. Phys. \textbf{146}, 114901 (2017).}
+\bibitem{Pattabhiraman2017b} \href{https://doi.org/10.1088/1361-648X/aa5530}{H. Pattabhiraman and M. Dijkstra, J. Phys.: Condens. Matter \textbf{29}, 094003 (2017).}
+\bibitem{Pattabhiraman2017c} \href{https://doi.org/10.1039/C7SM00254H}{H. Pattabhiraman and M. Dijkstra, Soft Matter \textbf{13}, 4418 (2017).}
+\bibitem{Elser1985} \href{https://doi.org/10.1103/PhysRevLett.54.1730}{V. Elser, Phys. Rev. Lett. \textbf{54}, 1730 (1985).}
+\bibitem{Henley1991} C. L. Henley, in \textit{Quasicrystals: The State of the Art}, edited by D. P. DiVincenzo and P. J. Steinhardt (World Scientific, Singapore, 1991), p.~429.
+\bibitem{Oxborrow1993} \href{https://doi.org/10.1103/PhysRevB.48.6966}{M. Oxborrow and C. L. Henley, Phys. Rev. B \textbf{48}, 6966 (1993).}
+\bibitem{Widom1993} \href{https://doi.org/10.1103/PhysRevLett.70.2094}{M. Widom, Phys. Rev. Lett. \textbf{70}, 2094 (1993).}
+\bibitem{Kalugin1994} P. A. Kalugin, J. Phys. A \textbf{27}, 3599 (1994).
+\bibitem{Thurston1990} W. P. Thurston, Am. Math. Mon. \textbf{97}, 757 (1990).
+\bibitem{Kenyon1993} \href{https://doi.org/10.1007/BF01228510}{R. Kenyon, Algorithmica \textbf{9}, 382 (1993).}
+\bibitem{Ferguson1999} \href{https://doi.org/10.1090/S0025-5718-99-00995-3}{H. R. P. Ferguson, D. H. Bailey, and S. Arno, Math. Comput. \textbf{68}, 351 (1999).}
+\bibitem{Stampfli1986} P. Stampfli, Helv. Phys. Acta \textbf{59}, 1260 (1986).
+\bibitem{Lancon1986} \href{https://doi.org/10.1209/0295-5075/2/8/009}{F. Lan\c{c}on, L. Billard, and P. Chaudhari, Europhys. Lett. \textbf{2}, 625 (1986).}
+\bibitem{Niizeki1987} \href{https://scilit.com/publications/533971db436cec63776fed3be0aee0b0}{K. Niizeki and H. Mitani, J. Phys. A \textbf{20}, L405 (1987).}
+\bibitem{Salsburg1962} \href{https://doi.org/10.1063/1.1733163}{Z. W. Salsburg and W. W. Wood, J. Chem. Phys. \textbf{37}, 798 (1962).}
+\bibitem{Frenkel1984} \href{https://doi.org/10.1063/1.448024}{D. Frenkel and A. J. C. Ladd, J. Chem. Phys. \textbf{81}, 3188 (1984).}
+\bibitem{Vega2007} C. Vega and E. G. Noya, J. Chem. Phys. \textbf{127}, 154113 (2007).
+\bibitem{Maxwell1864} J. C. Maxwell, Philos. Mag. \textbf{27}, 294 (1864).
+\bibitem{Lubensky2015} \href{https://doi.org/10.1088/0034-4885/78/7/073901}{T. C. Lubensky, C. L. Kane, X. Mao, A. Souslov, and K. Sun, Rep. Prog. Phys. \textbf{78}, 073901 (2015).}
+\bibitem{Nagaosa2013} \href{https://doi.org/10.1038/nnano.2013.243}{N. Nagaosa and Y. Tokura, Nat. Nanotechnol. \textbf{8}, 899 (2013).}
+\bibitem{Ball1987} \href{https://doi.org/10.1007/BF00281246}{J. M. Ball and R. D. James, Arch. Ration. Mech. Anal. \textbf{100}, 13 (1987).}
+\bibitem{Mermin1979} \href{https://doi.org/10.1103/RevModPhys.51.591}{N. D. Mermin, Rev. Mod. Phys. \textbf{51}, 591 (1979).}
+\bibitem{Socolar1986} \href{https://doi.org/10.1103/PhysRevB.34.3345}{J. E. S. Socolar, T. C. Lubensky, and P. J. Steinhardt, Phys. Rev. B \textbf{34}, 3345 (1986).}
+\bibitem{Ziherl2001} \href{https://arxiv.org/abs/cond-mat/0103171}{P. Ziherl and R. D. Kamien, J. Phys. Chem. B \textbf{105}, 10147 (2001).}
+\bibitem{Halperin1978} \href{https://doi.org/10.1103/PhysRevLett.41.121}{B. I. Halperin and D. R. Nelson, Phys. Rev. Lett. \textbf{41}, 121 (1978).}
+\bibitem{Young1979} \href{https://doi.org/10.1103/PhysRevB.19.1855}{A. P. Young, Phys. Rev. B \textbf{19}, 1855 (1979).}
+\bibitem{Bernard2011} \href{https://doi.org/10.1103/PhysRevLett.107.155704}{E. P. Bernard and W. Krauth, Phys. Rev. Lett. \textbf{107}, 155704 (2011).}
+\bibitem{Strandburg1988} \href{https://doi.org/10.1103/RevModPhys.60.161}{K. J. Strandburg, Rev. Mod. Phys. \textbf{60}, 161 (1988).}
+
+\end{thebibliography}
+
+\end{document}

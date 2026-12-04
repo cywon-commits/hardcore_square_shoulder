@@ -1,0 +1,37 @@
+{
+  "lam": 1.93,
+  "T": 0.04,
+  "T_schedule": "",
+  "P": 0.735,
+  "init": "hexlat",
+  "N": 900,
+  "sweeps": 100000,
+  "tune_sweeps": 5000,
+  "flip_per_sweep": 0.0,
+  "flip_tol": "0.08,0.20,0.30,15",
+  "log_every": 100,
+  "analyze_every": 20000,
+  "snap_every": 50000,
+  "seed": 12345,
+  "out": "/home/claude/calc/runs/op_id/T0.04_hexlat",
+  "no_sk": true,
+  "N_actual": 900,
+  "elapsed_s": 60.755518674850464,
+  "sweeps_per_s": 1645.9410137732007,
+  "stages": [
+    {
+      "T": 0.04,
+      "sweeps": 100000,
+      "seconds": 60.75527262687683,
+      "end_sweep": 100000,
+      "density": 0.41165015334630994,
+      "e_per_N": 0.6666666666666666
+    }
+  ],
+  "energy_consistency": true,
+  "steps": {
+    "dmax": 0.00954549906075127,
+    "dbox": 2.3001500628067026e-05,
+    "dshear": 0.0002300150062806704
+  }
+}

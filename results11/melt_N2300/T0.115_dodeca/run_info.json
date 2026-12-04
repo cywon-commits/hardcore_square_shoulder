@@ -1,0 +1,37 @@
+{
+  "lam": 1.93,
+  "T": 0.115,
+  "T_schedule": "",
+  "P": 0.735,
+  "init": "dodeca",
+  "N": 2100,
+  "sweeps": 400000,
+  "tune_sweeps": 5000,
+  "flip_per_sweep": 0.0,
+  "flip_tol": "0.08,0.20,0.30,15",
+  "log_every": 100,
+  "analyze_every": 40000,
+  "snap_every": 40000,
+  "seed": 12345,
+  "out": "/home/claude/calc/runs/melt2300/T0.115_dodeca",
+  "no_sk": true,
+  "N_actual": 2299,
+  "elapsed_s": 618.4045543670654,
+  "sweeps_per_s": 646.8257666850438,
+  "stages": [
+    {
+      "T": 0.115,
+      "sweeps": 400000,
+      "seconds": 618.4043233394623,
+      "end_sweep": 400000,
+      "density": 0.373261127094986,
+      "e_per_N": 0.6359286646367986
+    }
+  ],
+  "energy_consistency": true,
+  "steps": {
+    "dmax": 0.011666721074251549,
+    "dbox": 1.5397698767549003e-05,
+    "dshear": 0.0001539769876754901
+  }
+}
